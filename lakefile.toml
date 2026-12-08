@@ -1,0 +1,18 @@
+name = "birkhoff-coupling-obstruction"
+version = "2.0.0"
+defaultTargets = ["BirkhoffCore", "CoupledSliceObstruction", "AuditAxioms"]
+
+[[lean_lib]]
+name = "BirkhoffCore"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "CoupledSliceObstruction"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "AuditAxioms"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]

@@ -1,0 +1,515 @@
+{
+  "suite1_gauge_and_birkhoff": {
+    "sos_identity_verified": true,
+    "tanh_identity_verified": true,
+    "gauge_converse_verified": true,
+    "K2_phi": "256",
+    "birkhoff_image_omega": "169/49",
+    "birkhoff_bound": "2401/361",
+    "sharpness_eps_1e5": "255.880044"
+  },
+  "suite2_single_step_and_saturation": {
+    "u": "2",
+    "r_decoupled": "3/5",
+    "rows": [
+      {
+        "L": 1,
+        "phi_exact": "16",
+        "kappa_exact": "3/5",
+        "kappa_dec": "0.600000",
+        "sat_lower_dec": "0.599401",
+        "rho_weps_dec": "0.600000",
+        "exp_gap_upper_dec": "0.500000"
+      },
+      {
+        "L": 2,
+        "phi_exact": "256",
+        "kappa_exact": "15/17",
+        "kappa_dec": "0.882353",
+        "sat_lower_dec": "0.881057",
+        "rho_weps_dec": "0.882157",
+        "exp_gap_upper_dec": "0.125000"
+      },
+      {
+        "L": 3,
+        "phi_exact": "4096",
+        "kappa_exact": "63/65",
+        "kappa_dec": "0.969231",
+        "sat_lower_dec": "0.967370",
+        "rho_weps_dec": "0.969061",
+        "exp_gap_upper_dec": "0.031250"
+      },
+      {
+        "L": 4,
+        "phi_exact": "65536",
+        "kappa_exact": "255/257",
+        "kappa_dec": "0.992218",
+        "sat_lower_dec": "0.989811",
+        "rho_weps_dec": "0.992113",
+        "exp_gap_upper_dec": "0.007812"
+      }
+    ]
+  },
+  "suite3_multistep_blocking_wall": {
+    "r": "3/5",
+    "r2": "9/25",
+    "r4": "81/625",
+    "blocking_rows": [
+      {
+        "L": 1,
+        "m_min_for_half": 2,
+        "m1_dec": "0.600000",
+        "m2_dec": "0.360000",
+        "m4_dec": "0.129600"
+      },
+      {
+        "L": 2,
+        "m_min_for_half": 3,
+        "m1_dec": "0.882353",
+        "m2_dec": "0.637394",
+        "m4_dec": "0.254918"
+      },
+      {
+        "L": 4,
+        "m_min_for_half": 4,
+        "m1_dec": "0.992218",
+        "m2_dec": "0.906502",
+        "m4_dec": "0.478727"
+      },
+      {
+        "L": 8,
+        "m_min_for_half": 6,
+        "m1_dec": "0.999969",
+        "m2_dec": "0.995201",
+        "m4_dec": "0.778938"
+      },
+      {
+        "L": 16,
+        "m_min_for_half": 7,
+        "m1_dec": "1.000000",
+        "m2_dec": "0.999988",
+        "m4_dec": "0.969585"
+      },
+      {
+        "L": 32,
+        "m_min_for_half": 8,
+        "m1_dec": "1.000000",
+        "m2_dec": "1.000000",
+        "m4_dec": "0.999523"
+      },
+      {
+        "L": 64,
+        "m_min_for_half": 10,
+        "m1_dec": "1.000000",
+        "m2_dec": "1.000000",
+        "m4_dec": "1.000000"
+      }
+    ]
+  },
+  "suite4_step2_awakening": {
+    "c2b": "17/8",
+    "l2_separation": [
+      {
+        "v": "1/3",
+        "tanh_gamma": "-4/5",
+        "R_T2_antipodal_dec": "2.9006",
+        "Phi_T2_exact_dec": "53.7014",
+        "Phi_K2_sq_dec": "20.3909",
+        "kappa_T2_dec": "0.759850"
+      },
+      {
+        "v": "1/2",
+        "tanh_gamma": "-3/5",
+        "R_T2_antipodal_dec": "5.7900",
+        "Phi_T2_exact_dec": "43.8906",
+        "Phi_K2_sq_dec": "20.3909",
+        "kappa_T2_dec": "0.737705"
+      },
+      {
+        "v": "1",
+        "tanh_gamma": "0",
+        "R_T2_antipodal_dec": "20.3909",
+        "Phi_T2_exact_dec": "20.3909",
+        "Phi_K2_sq_dec": "20.3909",
+        "kappa_T2_dec": "0.637394"
+      },
+      {
+        "v": "2",
+        "tanh_gamma": "3/5",
+        "R_T2_antipodal_dec": "43.8906",
+        "Phi_T2_exact_dec": "43.8906",
+        "Phi_K2_sq_dec": "20.3909",
+        "kappa_T2_dec": "0.737705"
+      },
+      {
+        "v": "3",
+        "tanh_gamma": "4/5",
+        "R_T2_antipodal_dec": "53.7014",
+        "Phi_T2_exact_dec": "53.7014",
+        "Phi_K2_sq_dec": "20.3909",
+        "kappa_T2_dec": "0.759850"
+      }
+    ],
+    "genL_ferro_worsening": [
+      {
+        "L": 2,
+        "bc": "open",
+        "Phi_K_sq_dec": "20.391",
+        "R_T2_anti_dec": "43.891",
+        "Phi_T2_dec": "43.891",
+        "kappa_T2_dec": "0.737705",
+        "sqrt_kappa_T2_dec": "0.858898"
+      },
+      {
+        "L": 2,
+        "bc": "periodic",
+        "Phi_K_sq_dec": "20.391",
+        "R_T2_anti_dec": "58.029",
+        "Phi_T2_dec": "58.029",
+        "kappa_T2_dec": "0.767918",
+        "sqrt_kappa_T2_dec": "0.876309"
+      },
+      {
+        "L": 3,
+        "bc": "open",
+        "Phi_K_sq_dec": "92.078",
+        "R_T2_anti_dec": "451.562",
+        "Phi_T2_dec": "451.562",
+        "kappa_T2_dec": "0.910112",
+        "sqrt_kappa_T2_dec": "0.953998"
+      },
+      {
+        "L": 3,
+        "bc": "periodic",
+        "Phi_K_sq_dec": "92.078",
+        "R_T2_anti_dec": "744.715",
+        "Phi_T2_dec": "744.715",
+        "kappa_T2_dec": "0.929302",
+        "sqrt_kappa_T2_dec": "0.964003"
+      },
+      {
+        "L": 4,
+        "bc": "open",
+        "Phi_K_sq_dec": "415.788",
+        "R_T2_anti_dec": "4661.476",
+        "Phi_T2_dec": "4661.476",
+        "kappa_T2_dec": "0.971130",
+        "sqrt_kappa_T2_dec": "0.985459"
+      },
+      {
+        "L": 4,
+        "bc": "periodic",
+        "Phi_K_sq_dec": "415.788",
+        "R_T2_anti_dec": "8907.242",
+        "Phi_T2_dec": "8907.242",
+        "kappa_T2_dec": "0.979031",
+        "sqrt_kappa_T2_dec": "0.989460"
+      }
+    ]
+  },
+  "suite5_L2_complete_spectrum": {
+    "charpoly_factored_verified": true,
+    "rational_witness": {
+      "a": "5",
+      "b": "3",
+      "c": "65/33",
+      "s": "56/33",
+      "D": "4292/33",
+      "lamP": "132",
+      "lamM": "64/33",
+      "muP": "176/3",
+      "muM": "48/11",
+      "vP_same": "140/11",
+      "vP_opp": "28/33",
+      "rho2_exact": "4/9",
+      "rho2_dec": "0.444444",
+      "r_decoupled": "1/4",
+      "kappa_T2": "8/17",
+      "kappa_T2_dec": "0.470588"
+    }
+  },
+  "suite6_L234_exact_benchmarks": {
+    "benchmarks": [
+      {
+        "label": "disordered_weak",
+        "u": "5/4",
+        "v": "5/4",
+        "kw_prod_exact": "136161/640000",
+        "kw_prod_dec": "0.2128",
+        "r_decoupled_dec": "0.219512",
+        "cases": [
+          {
+            "L": 2,
+            "bc": "open",
+            "rho_lo_dec": "0.267048",
+            "rho_hi_dec": "0.267048",
+            "rho_mid_dec": "0.267048",
+            "kappa1_dec": "0.418842",
+            "sqrt_kappa2_dec": "0.338866",
+            "sat_lb_dec": "0.188569"
+          },
+          {
+            "L": 2,
+            "bc": "periodic",
+            "rho_lo_dec": "0.308736",
+            "rho_hi_dec": "0.308736",
+            "rho_mid_dec": "0.308736",
+            "kappa1_dec": "0.418842",
+            "sqrt_kappa2_dec": "0.362129",
+            "sat_lb_dec": "0.235101"
+          },
+          {
+            "L": 3,
+            "bc": "open",
+            "rho_lo_dec": "0.292245",
+            "rho_hi_dec": "0.292245",
+            "rho_mid_dec": "0.292245",
+            "kappa1_dec": "0.584605",
+            "sqrt_kappa2_dec": "0.428452",
+            "sat_lb_dec": "0.180619"
+          },
+          {
+            "L": 3,
+            "bc": "periodic",
+            "rho_lo_dec": "0.333692",
+            "rho_hi_dec": "0.333692",
+            "rho_mid_dec": "0.333692",
+            "kappa1_dec": "0.584605",
+            "sqrt_kappa2_dec": "0.454856",
+            "sat_lb_dec": "0.240433"
+          },
+          {
+            "L": 4,
+            "bc": "open",
+            "rho_lo_dec": "0.306915",
+            "rho_hi_dec": "0.306915",
+            "rho_mid_dec": "0.306915",
+            "kappa1_dec": "0.712663",
+            "sqrt_kappa2_dec": "0.501063",
+            "sat_lb_dec": "0.143549"
+          },
+          {
+            "L": 4,
+            "bc": "periodic",
+            "rho_lo_dec": "0.340363",
+            "rho_hi_dec": "0.340363",
+            "rho_mid_dec": "0.340363",
+            "kappa1_dec": "0.712663",
+            "sqrt_kappa2_dec": "0.525162",
+            "sat_lb_dec": "0.201469"
+          }
+        ]
+      },
+      {
+        "label": "disordered_mid",
+        "u": "3/2",
+        "v": "3/2",
+        "kw_prod_exact": "4225/5184",
+        "kw_prod_dec": "0.8150",
+        "r_decoupled_dec": "0.384615",
+        "cases": [
+          {
+            "L": 2,
+            "bc": "open",
+            "rho_lo_dec": "0.519580",
+            "rho_hi_dec": "0.519580",
+            "rho_mid_dec": "0.519580",
+            "kappa1_dec": "0.670103",
+            "sqrt_kappa2_dec": "0.600592",
+            "sat_lb_dec": "0.377663"
+          },
+          {
+            "L": 2,
+            "bc": "periodic",
+            "rho_lo_dec": "0.599265",
+            "rho_hi_dec": "0.599265",
+            "rho_mid_dec": "0.599265",
+            "kappa1_dec": "0.670103",
+            "sqrt_kappa2_dec": "0.636369",
+            "sat_lb_dec": "0.498532"
+          },
+          {
+            "L": 3,
+            "bc": "open",
+            "rho_lo_dec": "0.600488",
+            "rho_hi_dec": "0.600488",
+            "rho_mid_dec": "0.600488",
+            "kappa1_dec": "0.838588",
+            "sqrt_kappa2_dec": "0.742152",
+            "sat_lb_dec": "0.375824"
+          },
+          {
+            "L": 3,
+            "bc": "periodic",
+            "rho_lo_dec": "0.700554",
+            "rho_hi_dec": "0.700554",
+            "rho_mid_dec": "0.700554",
+            "kappa1_dec": "0.838588",
+            "sqrt_kappa2_dec": "0.779888",
+            "sat_lb_dec": "0.541983"
+          },
+          {
+            "L": 4,
+            "bc": "open",
+            "rho_lo_dec": "0.653530",
+            "rho_hi_dec": "0.653530",
+            "rho_mid_dec": "0.653530",
+            "kappa1_dec": "0.924894",
+            "sqrt_kappa2_dec": "0.835426",
+            "sat_lb_dec": "0.323155"
+          },
+          {
+            "L": 4,
+            "bc": "periodic",
+            "rho_lo_dec": "0.752968",
+            "rho_hi_dec": "0.752968",
+            "rho_mid_dec": "0.752968",
+            "kappa1_dec": "0.924894",
+            "sqrt_kappa2_dec": "0.864189",
+            "sat_lb_dec": "0.506073"
+          }
+        ]
+      },
+      {
+        "label": "ordered_mod",
+        "u": "3/2",
+        "v": "2",
+        "kw_prod_exact": "325/192",
+        "kw_prod_dec": "1.6927",
+        "r_decoupled_dec": "0.384615",
+        "cases": [
+          {
+            "L": 2,
+            "bc": "open",
+            "rho_lo_dec": "0.581382",
+            "rho_hi_dec": "0.581382",
+            "rho_mid_dec": "0.581382",
+            "kappa1_dec": "0.670103",
+            "sqrt_kappa2_dec": "0.628232",
+            "sat_lb_dec": "0.466786"
+          },
+          {
+            "L": 2,
+            "bc": "periodic",
+            "rho_lo_dec": "0.647196",
+            "rho_hi_dec": "0.647196",
+            "rho_mid_dec": "0.647196",
+            "kappa1_dec": "0.670103",
+            "sqrt_kappa2_dec": "0.658855",
+            "sat_lb_dec": "0.604300"
+          },
+          {
+            "L": 3,
+            "bc": "open",
+            "rho_lo_dec": "0.706871",
+            "rho_hi_dec": "0.706871",
+            "rho_mid_dec": "0.706871",
+            "kappa1_dec": "0.838588",
+            "sqrt_kappa2_dec": "0.782470",
+            "sat_lb_dec": "0.495437"
+          },
+          {
+            "L": 3,
+            "bc": "periodic",
+            "rho_lo_dec": "0.794695",
+            "rho_hi_dec": "0.794695",
+            "rho_mid_dec": "0.794695",
+            "kappa1_dec": "0.838588",
+            "sqrt_kappa2_dec": "0.818039",
+            "sat_lb_dec": "0.714814"
+          },
+          {
+            "L": 4,
+            "bc": "open",
+            "rho_lo_dec": "0.790333",
+            "rho_hi_dec": "0.790333",
+            "rho_mid_dec": "0.790333",
+            "kappa1_dec": "0.924894",
+            "sqrt_kappa2_dec": "0.875737",
+            "sat_lb_dec": "0.451737"
+          },
+          {
+            "L": 4,
+            "bc": "periodic",
+            "rho_lo_dec": "0.875136",
+            "rho_hi_dec": "0.875136",
+            "rho_mid_dec": "0.875136",
+            "kappa1_dec": "0.924894",
+            "sqrt_kappa2_dec": "0.903403",
+            "sat_lb_dec": "0.732964"
+          }
+        ]
+      },
+      {
+        "label": "ordered_strong",
+        "u": "9/4",
+        "v": "10/3",
+        "kw_prod_exact": "12507859/933120",
+        "kw_prod_dec": "13.4043",
+        "r_decoupled_dec": "0.670103",
+        "cases": [
+          {
+            "L": 2,
+            "bc": "open",
+            "rho_lo_dec": "0.912052",
+            "rho_hi_dec": "0.912052",
+            "rho_mid_dec": "0.912052",
+            "kappa1_dec": "0.924894",
+            "sqrt_kappa2_dec": "0.918935",
+            "sat_lb_dec": "0.822698"
+          },
+          {
+            "L": 2,
+            "bc": "periodic",
+            "rho_lo_dec": "0.923804",
+            "rho_hi_dec": "0.923804",
+            "rho_mid_dec": "0.923804",
+            "kappa1_dec": "0.924894",
+            "sqrt_kappa2_dec": "0.924353",
+            "sat_lb_dec": "0.914668"
+          },
+          {
+            "L": 3,
+            "bc": "open",
+            "rho_lo_dec": "0.978505",
+            "rho_hi_dec": "0.978505",
+            "rho_mid_dec": "0.978505",
+            "kappa1_dec": "0.984703",
+            "sqrt_kappa2_dec": "0.981988",
+            "sat_lb_dec": "0.853754"
+          },
+          {
+            "L": 3,
+            "bc": "periodic",
+            "rho_lo_dec": "0.983985",
+            "rho_hi_dec": "0.983985",
+            "rho_mid_dec": "0.983985",
+            "kappa1_dec": "0.984703",
+            "sqrt_kappa2_dec": "0.984350",
+            "sat_lb_dec": "0.971295"
+          },
+          {
+            "L": 4,
+            "bc": "open",
+            "rho_lo_dec": "0.994873",
+            "rho_hi_dec": "0.994873",
+            "rho_mid_dec": "0.994873",
+            "kappa1_dec": "0.996960",
+            "sqrt_kappa2_dec": "0.996096",
+            "sat_lb_dec": "0.841450"
+          },
+          {
+            "L": 4,
+            "bc": "periodic",
+            "rho_lo_dec": "0.996665",
+            "rho_hi_dec": "0.996665",
+            "rho_mid_dec": "0.996665",
+            "kappa1_dec": "0.996960",
+            "sqrt_kappa2_dec": "0.996816",
+            "sat_lb_dec": "0.980649"
+          }
+        ]
+      }
+    ]
+  }
+}
