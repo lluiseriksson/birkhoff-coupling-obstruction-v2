@@ -41,7 +41,8 @@ q+s
 2
 2 2
 (qs + 1) (1 + s t)(1 + q t) − (q + s) (1 + q s t)(1 + t) = (q 2 − 1)(s2 − 1)(qst − 1)2 , its
-exact hyperbolic-tangent form τ (Ax, Ay) ≤ κ(A)τ (x, y), and constructive sharpness of the
+exact algebraic hyperbolic-tangent identity τ ((qs + 1)/(q + s)) = τ (s)τ (q) (bridging to
+tanh(dH (Ax, Ay)/4) ≤ κ(A) tanh(dH (x, y)/4) over R), and constructive sharpness of the
 image-cone diameter Φ(A).
 3. Tensor-Product Multiplicativity & Strong-Coupling Saturation: Φ(Tw ) = Φ(Sw ) =
 L
@@ -69,11 +70,11 @@ coupling γ > 0, squaring breaks blindness in the strictly worse direction: RT 2
 5. Complete L = 2 Spectral Resolution & Finite-Index Collatz–Wielandt: We prove
 complete four-eigenvalue diagonalization of T2 with strict total ordering 0 < λ− < µ− <
 µ+ < λ+ , explicit 4D eigenbasis completeness, geometric and algebraic simplicity of λ+ ,
-sharp subdominant enclosure tanh β < ρ2 = µ+ /λ+ < tanh(2β) (with an all-rational witness
 
 1
 
-a = 5, b = 3, λ+ = 132, ρ2 = 4/9), and finite-index real and complex Collatz–Wielandt
+sharp subdominant enclosure tanh β < ρ2 = µ+ /λ+ < tanh(2β) (with an all-rational witness
+a = 5, b = 3, λ+ = 132, ρ2 = 4/9), and finite-index real and complex Collatz–Wielandt
 domination |η|2 ≤ λ2 .
 6. Exact Rational L ∈ {2, 3, 4} Benchmarks (Open vs. Periodic): Sturm-isolated exact
 rational spectral ratios contrast open-chain and periodic-ring boundary conditions across
@@ -148,11 +149,12 @@ contracts Hilbert’s projective metric dH on the positive cone with exact contr
 κ(A) = tanh(∆(A)/4), where ∆(A) = log Φ(A) is the projective diameter of A, and κ(A) bounds
 the subdominant spectral ratio ρ(A) = |λ2 |/λ1 without requiring knowledge of the leading
 eigenvector.
-Version 1 of this record (ARR-2026-6M8PMVHTMH8YZ9ND) recorded a short negative test of
-single-step cross-ratio invariance and exhibited two eigenpairs at L = 2. Independent assessment
+
 2
 
-of Version 1 identified five substantive limitations: (i) Birkhoff’s contraction theorem itself was not
+Version 1 of this record (ARR-2026-6M8PMVHTMH8YZ9ND) recorded a short negative test of
+single-step cross-ratio invariance and exhibited two eigenpairs at L = 2. Independent assessment
+of Version 1 identified five substantive limitations: (i) Birkhoff’s contraction theorem itself was not
 formalized, stopping short of an actual contraction-obstruction theorem; (ii) model definitions (kβ ,
 configuration alphabet, general-L spatial weights, and open vs. periodic boundary conditions at
 L ∈ {2, 3, 4}) were omitted from the PDF; (iii) non-vanishing denominator hypotheses for RA and
@@ -233,17 +235,18 @@ j=0
 
 Notice the explicit distinction at L = 2: the open chain has one spatial bond wγopen (σ) = eγσ0 σ1 ,
 whereas the periodic 2-ring has two parallel bonds wγper (σ) = e2γσ0 σ1 . This resolves the boundarycondition ambiguity noted in Version 1’s assessments.
-Remark 1.1 (Axial-Gauge Slice vs. 2 + 1D Plaquette Gauge Theory). In 1 + 1D Z2 lattice
-gauge theory in temporal axial gauge (fixing all temporal link variables to +1), spatial slices carry
-one Z2 variable per spatial link with nearest-neighbor transfer coupling [4]; mathematically, the
-resulting transfer operator TL,β,γ = Dwγ Kβ,L is identical to the anisotropic two-dimensional Ising
-transfer matrix [10, 11]. Throughout this manuscript, “coupled Z2 slice” denotes strictly this
-nearest-neighbor spin-slice transfer kernel and not a 2 + 1D four-link plaquette gauge interaction.
-Nothing in this paper makes any claim about SU(N ) gauge theory, continuum limits, or the Clay
-Yang–Mills mass-gap problem [9].
+Remark 1.1 (Axial-Gauge Slice vs. 2 + 1D Plaquette Gauge Theory). In pure 1 + 1D Z2
+Wilson lattice gauge theory in temporal axial gauge (fixing all temporal link variables to +1),
+spatial slices carry one Z2 variable per spatial link and decouple across spatial sites (wγ ≡ 1) [4].
+Introducing a nearest-neighbor spatial spin coupling wγ within the slice yields a transfer operator
+TL,β,γ = Dwγ Kβ,L mathematically identical to the anisotropic two-dimensional Ising transfer
+matrix [10, 11]. Throughout this manuscript, “coupled Z2 slice” denotes strictly this nearestneighbor spin-slice transfer kernel and not a 2 + 1D four-link plaquette gauge interaction. Nothing
 3
 
-1.3
+in this paper makes any claim about SU(N ) gauge theory, continuum limits, or the Clay Yang–Mills
+mass-gap problem [9].
+
+1.3
 
 Exact Formalization Boundary
 
@@ -267,8 +270,8 @@ tion
 Birkhoff–Bushell contrac- Complete multiplicative & τ -form Real log bridge dH (Ax, Ay) ≤
 tion & sharpness
 + SOS identity + ε-ray sharpness κdH (x, y) via artanh(κ tanh z) ≤
-κz (Prop. 3.4)
 (Thms. 3.3–3.5; 7 decls)
+κz (Prop. 3.4)
 Tensor diameter, de- Complete for all L ≥ 1 over OrdField Real
 symmetric
 Rayleighgeneration & strong- F (Thms. 4.1–4.4; 14 decls)
@@ -338,14 +341,15 @@ RA (σ, σ ′ ; τ, τ ′ ) ≥ 1
 (since RA (σ, σ; τ, τ ) = 1), and over R the Hilbert projective diameter is ∆(A) := log Φ(A) ≥ 0.
 Positivity of A guarantees A(σ, τ ′ )A(σ ′ , τ ) > 0, removing any reliance on total-division 0/0
 conventions.
-Theorem 2.2 (Two-Sided Cross-Ratio Blindness). Let A : X × X → F>0 be strictly positive and
+
+4
+
+Theorem 2.2 (Two-Sided Cross-Ratio Blindness). Let A : X × X → F>0 be strictly positive and
 let u, v : X → F \ {0} be nowhere-zero functions. Define (Du ADv )(σ, τ ) := u(σ)A(σ, τ )v(τ ). Then
 for all σ, σ ′ , τ, τ ′ ∈ X,
 RDu ADv (σ, σ ′ ; τ, τ ′ ) = RA (σ, σ ′ ; τ, τ ′ ).
 (4)
-4
-
-In particular, both the source-weighted kernel Tw = Dw KL (crossRatio_sourceWeighted) and
+In particular, both the source-weighted kernel Tw = Dw KL (crossRatio_sourceWeighted) and
 the symmetrized reversible kernel Ss = Ds KL Ds with s > 0 (crossRatio_symWeighted) have the
 exact same cross-ratios as KL .
 Proof. In the quotient
@@ -424,10 +428,11 @@ n and any i, j ∈ Fin n,
 i, j, k, ℓ ∈ Fin n. For any entrywise nonnegative vectors a, b ∈ F≥0
 
 (Aa)i (Ab)j ≤ Φ (Aa)j (Ab)i .
+5
 
 (6)
 
-Proof. Since Aiℓ Ajk > 0, RA (i, j; k, ℓ) ≤ Φ rearranges to Aik Ajℓ ≤ Φ Aiℓ Ajk . Multiplying by
+Proof. Since Aiℓ Ajk > 0, RA (i, j; k, ℓ) ≤ Φ rearranges to Aik Ajℓ ≤ Φ Aiℓ Ajk . Multiplying by
 ak bℓ ≥ 0 and summing over all k, ℓ ∈ Fin n yields
 (Aa)i (Ab)j =
 
@@ -438,13 +443,12 @@ Aik Ajℓ ak bℓ ≤ Φ
 k,ℓ
 
 X
-k,ℓ
-
-5
 
 Aiℓ Ajk ak bℓ = Φ (Aa)j (Ab)i .
 
-Lemma 3.2 (Master Sum-of-Squares Identity). In any commutative ring, for all q, s, t,
+k,ℓ
+
+Lemma 3.2 (Master Sum-of-Squares Identity). In any commutative ring, for all q, s, t,
 (qs + 1)2 (1 + s2 t)(1 + q 2 t) − (q + s)2 (1 + q 2 s2 t)(1 + t) = (q 2 − 1)(s2 − 1)(qst − 1)2 .
 
 (7)
@@ -490,8 +494,7 @@ s−1 q−1
 =
 ·
 .
-′
-r +1
+r′ + 1
 s+1 q+1
 
 i.e.,
@@ -518,7 +521,10 @@ left-hand side of (8) in homogeneous form:
 qs+1 2
 (birkhoff_homogeneous_ratio):
 q+s
-• If qjvec = 0, then pj > 0 and (qivec + q 2 pi )pj ≤ (qivec + pi )(q 2 pj ), so the quotient is ≤ 1 ≤
+vec
+vec
+2
+• If qj = 0, then pj > 0 and (qi + q pi )pj ≤ (qivec + pi )(q 2 pj ), so the quotient is ≤ 1 ≤
 
 We verify this quotient is at most
 
@@ -786,11 +792,11 @@ L
 
 +b )
 For any tolerance δ > 0, choosing ε = δ(a
-> 0 forces the lower bound strictly above
+> 0 forces the lower bound strictly above κ(KL )−
 2(a+b)L
-κ(KL ) − δ. Consequently, supw>0 ρ(Dw KL ) = tanh(βL) = κ(KL ) for every L ≥ 1; moreover,
-for every L ≥ 2 and the physical open-chain and periodic-ring Ising couplings (1)–(2) (rescaled
-by eγ|E| , giving ε = e−2γ for open chains and ε = e−4γ for periodic rings),
+δ. Consequently, supw>0 ρ(Dw KL ) = tanh(βL) = κ(KL ) for every L ≥ 1; moreover, for every
+L ≥ 2 and the physical open-chain and periodic-ring Ising couplings (1)–(2) (normalized by
+dividing by eγ|E| , giving ε = e−2γ for open chains and ε = e−4γ for periodic rings),
 open
 per
 sup ρ(Dw KL ) = lim ρ(TL,β,γ
@@ -821,40 +827,36 @@ KL (σ, τ ) ≤ aL + bL + ε(a + b)L
 τ
 
 by Lemma 4.3 and the exact row sum τ KL (σ, τ ) = (a + b)L (decoupled_row_sum). For (3),
-Tw = Dw KL , Ss = Ds KL Ds , and KL Dw = Tw⊤ are similar and share the same spectrum. Since
+Tw = Dw KL , Ss = Ds KL Ds , and KL Dw = Tw⊤ are similar and share the same spectrum.
 P
 
 8
 
-Ss > 0 is real symmetric and Z2 -symmetric, its strictly positive top eigenvector v1 (by Perron
-uniqueness [6], or simply because Ss maps Veven and Vodd into themselves and v1 > 0 =⇒
-1
-2 (v1 + Jv1 ) > 0 lies in Veven while Ss has a strictly positive eigenvector only in Veven ) is orthogonal
-to Vodd , so Courant–Fischer yields λ2 (Ss ) ≥ ⟨u− , Ss u− ⟩/∥u− ∥2 = aL − bL . On the other hand,
+Since Ss > 0 is real symmetric and Z2 -symmetric, its strictly positive top eigenvector v1 (by
+Perron uniqueness for strictly positive matrices [6, 12], the unique top eigenvector v1 > 0 is
+invariant under spin-flip J, hence lies in Veven ) is orthogonal to Vodd , so Courant–Fischer yields
+λ2 (Ss ) ≥ ⟨u− , Ss u− ⟩/∥u− ∥2 = aL − bL . On the other hand, KL Dw 1 ≤ (aL + bL + ε(a + b)L )1, so
 L +bL )
-KL Dw 1 ≤ (aL + bL + ε(a + b)L )1, so λ1 (Tw ) ≤ aL + bL + ε(a + b)L . Finally, with ε = δ(a
-we
+λ1 (Tw ) ≤ aL + bL + ε(a + b)L . Finally, with ε = δ(a
+we have ε(a + b)L = 2δ (aL + bL ), and
 2(a+b)L
-have ε(a + b)L = 2δ (aL + bL ), and setting S := aL + bL gives
+setting S := aL + bL gives
 S · 2δ S
 aL − bL aL − bL
 δ
 −
-≤
 =
 < δ.
+≤
 δ
-2 (1 + δ/2)
-S
-S
 2
-+
-δ
+S
+S (1 + δ/2)
+2+δ
 S + 2S
 For wγopen on L ≥ 2 sites, any τ ∈
 / {+, −} has at least one frustrated bond, so wγopen (τ )/wγopen (+) ≤
-−2γ
-e ; on a periodic ring with L ≥ 2, any non-constant configuration has at least two frustrated
+e−2γ ; on a periodic ring with L ≥ 2, any non-constant configuration has at least two frustrated
 bonds (a closed loop changes sign an even number of times), giving wγper (τ )/wγper (+) ≤ e−4γ .
 Remark 4.5 (Unifying Physics of Blindness and Degeneration). Theorem 4.4 explains the entire
 single-step obstruction in one sentence: any bound that cannot distinguish w from 1 must
@@ -879,8 +881,11 @@ Exact m-Step Decoupled Diameter and Logarithmic Blocking Wall
 
 Theorem 5.1 (Exact m-Step Decoupled Kernel). For any a > b > 0 with r := a−b
 a+b ∈ (0, 1) and
-m
-every integer m ≥ 1, the m-th power of the single-site kernel is ka,b = kam ,bm , where
+m =k
+every integer m ≥ 1, the m-th power of the single-site kernel is ka,b
+,
+where
+am ,bm
 am :=
 
 (a + b)m + (a − b)m
@@ -918,8 +923,8 @@ m
 L
 (1 + r ) + (1 − r )
 
-1 + rm
 am
+1 + rm
 =
 .
 bm
@@ -932,10 +937,8 @@ Proof. Immediate induction
 on m using (ak a + bk b) = 12 (a + b)k+1 + (a − b)k+1 and (ak b + bk a) =
 
 1
-k+1
-k+1
-− (a − b)
-, followed by Corollary 4.2 applied to (am , bm ).
+k+1 − (a − b)k+1 , followed by Corollary 4.2 applied to (a , b ).
+m m
 2 (a + b)
 
 
@@ -948,7 +951,8 @@ and κL,m := κ(KLm ) = RL,m
 . Then:
 1−rm
 L,m +1
-1. RL,m ≥ 1 + 2Lrm ,
+m
+1. RL,m ≥ 1 + 2Lr ,
 
 
 Lrm
@@ -1548,8 +1552,8 @@ L Φ(KL ) κ1 = κ(KL ) Sat. LB (16)
 3
 4
 8
-17
-33
+16
+32
 64
 
 16
@@ -1782,7 +1786,7 @@ Reproducibility and Verification Summary
 
 All Lean 4.36.0 source files, exact Python/SymPy scripts, unit tests, data tables, and figure scripts
 are publicly archived under the MIT license at https://github.com/lluiseriksson/birkhof
-f-coupling-obstruction-v2 (release tag v1.0.1, with continuous integration verifying both
+f-coupling-obstruction-v2 (release tag v1.0.2, with continuous integration verifying both
 Lean and Python checks on every commit and release tag). Local verification commands:
 lake build
 lake env lean -DwarningAsError=true lean/AuditAxioms.lean
