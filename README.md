@@ -6,7 +6,7 @@
 
 ## Overview
 
-This repository contains the complete, self-contained Version 2 manuscript, standalone zero-Mathlib Lean 4.36.0 formalization (41 audited headline declarations), AST-audited zero-floating-point Python/SymPy verification suite, and publication figures for **ARR-2026-6M8PMVHTMH8YZ9ND**.
+This repository contains the complete, self-contained Version 2 manuscript, standalone zero-Mathlib Lean 4.36.0 formalization (42 audited headline declarations), AST-audited zero-floating-point Python/SymPy verification suite, and publication figures for **ARR-2026-6M8PMVHTMH8YZ9ND**.
 
 ### Main Results
 1. **Exact Cross-Ratio Gauge Classification** (`crossRatio_gauge_classify_iff`): $R_B \equiv R_A$ iff $B = D_u A D_v$ for strictly positive diagonal $u, v$.

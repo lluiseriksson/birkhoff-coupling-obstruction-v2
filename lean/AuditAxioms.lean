@@ -23,6 +23,7 @@ open BirkhoffObstruction
 #print axioms birkhoff_image_sharpness_lower
 #print axioms tensor_crossRatio_mul
 #print axioms tensor_diameter_exact
+#print axioms collatz_wielandt_subinvariant_real
 #print axioms collatz_wielandt_real
 #print axioms collatz_wielandt_complex
 #print axioms ordField_QRat

@@ -1180,6 +1180,54 @@ theorem fin_exists_max {n : Nat} (hn : 0 < n) (f : Fin n → F) :
           · refine ⟨i0.castSucc, fun j => ?_⟩
             refine Fin.lastCases hge (fun q => hi0 q) j
 
+/-- Theorem 8a (Finite-Index Sub-Invariant Collatz-Wielandt Upper Bound):
+    For any finite n ≥ 1, nonnegative A, strictly positive v with (Av)_i ≤ lam * v_i for all i,
+    and nonzero real eigenvector Aw = mu * w, we have |mu| ≤ lam. -/
+theorem collatz_wielandt_subinvariant_real {n : Nat} (hn : 0 < n)
+    (A : Fin n → Fin n → F) (v w : Fin n → F) (lam mu : F)
+    (hA : ∀ i j, (0 : F) ≤ A i j)
+    (hv : ∀ i, (0 : F) < v i)
+    (hAv : ∀ i, matVec A v i ≤ lam * v i)
+    (hAw : ∀ i, matVec A w i = mu * w i)
+    (hw : ∃ k, w k ≠ 0) :
+    absF mu ≤ lam := by
+  obtain ⟨i0, hi0⟩ := fin_exists_max hn (fun i => absF (w i) / v i)
+  let t := absF (w i0) / v i0
+  have ht_pos : (0 : F) < t := by
+    obtain ⟨k, hk⟩ := hw
+    exact lt_of_lt_of_le_f (div_pos_f (absF_pos_of_ne_zero hk) (hv k)) (hi0 k)
+  have hvi0_ne : v i0 ≠ 0 := ne_of_gt_f (hv i0)
+  have hwi0_pos : (0 : F) < absF (w i0) := by
+    have h1 := OrdField.mul_pos ht_pos (hv i0)
+    have e : t * v i0 = absF (w i0) := by dsimp [t]; grind
+    rw [e] at h1; exact h1
+  have hbound : ∀ j, absF (w j) ≤ t * v j := fun j => (div_le_iff_f (hv j)).mp (hi0 j)
+  have hstep1 : absF mu * absF (w i0) ≤ finSum (fun j => A i0 j * absF (w j)) := by
+    rw [← absF_mul, ← hAw i0]
+    unfold matVec
+    have h1 := absF_finSum_le (fun j => A i0 j * w j)
+    have h2 : finSum (fun j => absF (A i0 j * w j)) = finSum (fun j => A i0 j * absF (w j)) := by
+      apply finSum_congr; intro j
+      rw [absF_mul, absF_of_nonneg (hA i0 j)]
+    rw [← h2]; exact h1
+  have hstep2 : finSum (fun j => A i0 j * absF (w j)) ≤ lam * absF (w i0) := by
+    have h1 : finSum (fun j => A i0 j * absF (w j)) ≤ finSum (fun j => A i0 j * (t * v j)) :=
+      finSum_le (fun j => mul_le_mul_of_nonneg_left_f (hbound j) (hA i0 j))
+    have h2 : finSum (fun j => A i0 j * (t * v j)) = t * matVec A v i0 := by
+      unfold matVec; rw [← finSum_mul_left]; apply finSum_congr; intro j; grind
+    rw [h2] at h1
+    have h2b : t * matVec A v i0 ≤ t * (lam * v i0) :=
+      mul_le_mul_of_nonneg_left_f (hAv i0) (le_of_lt_f ht_pos)
+    have h3 : t * (lam * v i0) = lam * absF (w i0) := by dsimp [t]; grind
+    rw [h3] at h2b
+    exact le_trans_f h1 h2b
+  have hfin := le_trans_f hstep1 hstep2
+  have hcancel := mul_le_mul_of_nonneg_right_f hfin (le_of_lt_f (inv_pos_f hwi0_pos))
+  have hne : absF (w i0) ≠ 0 := ne_of_gt_f hwi0_pos
+  have e1 : absF mu * absF (w i0) * (absF (w i0))⁻¹ = absF mu := by grind
+  have e2 : lam * absF (w i0) * (absF (w i0))⁻¹ = lam := by grind
+  rw [e1, e2] at hcancel; exact hcancel
+
 /-- Theorem 8 (Finite-Index Real Collatz-Wielandt Spectral-Radius Domination):
     For any finite n ≥ 1 (explicitly finite!), nonnegative A, strictly positive v with Av = λ v,
     and nonzero real eigenvector Aw = μ w, we have |μ| ≤ λ. -/

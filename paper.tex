@@ -66,7 +66,7 @@
 \begin{abstract}
 When a spatial nearest-neighbor interaction $w_\gamma$ is turned on inside an $L$-spin $\Z_2$ axial-gauge / Ising slice, the transfer kernel $T_{L,\beta,\gamma} = D_{w_\gamma} K_{\beta,L}$ loses constant row sums, so the uniform vector ceases to be the vacuum and elementary stochastic-matrix spectral-gap arguments halt. The canonical textbook replacement when the leading eigenvector is unavailable is Birkhoff's Hilbert projective metric contraction theorem, whose contraction coefficient $\kappa(A) = \tanh(\Delta(A)/4)$ bounds the subdominant spectral ratio directly from matrix entries. Version~1 of this record noted single-step cross-ratio invariance and a two-site eigenpair in Lean~4, but left Birkhoff's theorem unformalized, omitted model definitions, left the four-dimensional $L=2$ spectrum incomplete, and did not address higher powers $T^m$.
 
-This self-contained Version~2 completely rebuilds the mathematical development and formalizes 41 headline theorems in standalone zero-Mathlib Lean~4.36.0 (\texttt{-DwarningAsError=true}, 0~\texttt{sorry}, axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}), corroborated by an AST-audited zero-floating-point Python/SymPy verification suite (6~suites, 8/8 \texttt{pytest -W error}). Six results establish a complete obstruction theory for Hilbert-projective bounds on coupled $\Z_2$ slices:
+This self-contained Version~2 completely rebuilds the mathematical development and formalizes 42 headline theorems in standalone zero-Mathlib Lean~4.36.0 (\texttt{-DwarningAsError=true}, 0~\texttt{sorry}, axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}), corroborated by an AST-audited zero-floating-point Python/SymPy verification suite (6~suites, 8/8 \texttt{pytest -W error}). Six results establish a complete obstruction theory for Hilbert-projective bounds on coupled $\Z_2$ slices:
 \begin{enumerate}[leftmargin=*,nosep]
   \item \textbf{Exact Cross-Ratio Gauge Classification:} For strictly positive kernels $A,B$ on any nonempty set, $R_A \equiv R_B$ \emph{if and only if} $B = D_u A D_v$ for strictly positive diagonal factors $u,v$. Both $T_w = D_w K_L$ and its symmetrization $S_w = D_w^{1/2} K_L D_w^{1/2}$ lie in the exact gauge orbit of $K_L$.
   \item \textbf{Algebraic Birkhoff--Bushell Contraction \& Sharpness:} Over any linearly ordered field $F$ (constructively instantiated on exact rationals $\Q_{\mathrm{rat}}$), we prove the complete square-root-free contraction theorem $\Omega(Ax,Ay) \le \bigl(\frac{qs+1}{q+s}\bigr)^2$ via the exact sum-of-squares identity $(qs+1)^2(1+s^2t)(1+q^2t)-(q+s)^2(1+q^2s^2t)(1+t)=(q^2-1)(s^2-1)(qst-1)^2$, its exact hyperbolic-tangent form $\tau(Ax,Ay)\le \kappa(A)\tau(x,y)$, and constructive sharpness of the image-cone diameter $\Phi(A)$.
@@ -90,7 +90,7 @@ When constant row sums fail for a strictly positive kernel, the standard textboo
 
 Version~1 of this record (\texttt{ARR-2026-6M8PMVHTMH8YZ9ND}) recorded a short negative test of single-step cross-ratio invariance and exhibited two eigenpairs at $L=2$. Independent assessment of Version~1 identified five substantive limitations: (i)~Birkhoff's contraction theorem itself was not formalized, stopping short of an actual contraction-obstruction theorem; (ii)~model definitions ($k_\beta$, configuration alphabet, general-$L$ spatial weights, and open vs.\ periodic boundary conditions at $L\in\{2,3,4\}$) were omitted from the PDF; (iii)~non-vanishing denominator hypotheses for $R_A$ and finiteness hypotheses for Collatz--Wielandt domination were implicit in prose; (iv)~$L=2$ spectral completeness, uniqueness, and simplicity were left unproved; and (v)~the natural objection of replacing $T$ by higher powers $T^2$ or $T^m$ was untouched.
 
-Version~2 resolves all five limitations in a completely self-contained manuscript and standalone zero-Mathlib Lean~4.36.0 codebase~\cite{demoura2021}. It is strictly complementary to—and non-overlapping with—the companion upgrades in this programme: \cite{eriksson_perron_2026} develops Brouwer-free Perron existence, Doob $h$-transform reversibility, and orbit reduction for general $L$; \cite{eriksson_strip_2026} establishes strip Osterwalder--Schrader reconstruction and a uniform Dobrushin transfer gap in the weak-coupling regime $2\tanh|\beta|+2\tanh|\gamma|<1$; and \cite{eriksson_gns_2026} formalizes arbitrary-depth degenerate GNS quotients over $\Q[i]$ and $\C$. The present paper owns the \emph{exact algebraic Birkhoff--Hilbert contraction theory, cross-ratio gauge classification, strong-coupling saturation explanation, multi-step power obstruction, and complete $L=2$ character-basis spectral resolution}.
+Version~2 resolves all five limitations in a completely self-contained manuscript and standalone zero-Mathlib Lean~4.36.0 codebase~\cite{demoura2021}. It is strictly complementary to the companion upgrades in this programme: \cite{eriksson_perron_2026} develops Brouwer-free Perron existence, Doob $h$-transform reversibility, and orbit reduction for general $L$; \cite{eriksson_strip_2026} establishes strip Osterwalder--Schrader reconstruction and a uniform Dobrushin transfer gap in $2\tanh|\beta|+2\tanh|\gamma|<1$ (noting the single-step tensorial diameter growth as motivation for leaving Hilbert's metric); and \cite{eriksson_gns_2026} formalizes arbitrary-depth degenerate GNS quotients over $\Q[i]$ and $\C$. The present manuscript develops the dedicated projective-metric obstruction theory: \emph{complete square-root-free algebraic Birkhoff--Bushell contraction and sharpness, exact converse cross-ratio gauge classification, the strong-coupling saturation principle, the multi-step logarithmic blocking wall and general-$L$ step-2 ferromagnetic worsening, and complete $L=2$ four-eigenvalue resolution}.
 
 \subsection{Explicit Model Scope and Physical Terminology}
 
@@ -126,22 +126,26 @@ Every algebraic and finite-combinatorial theorem below is proved over an abstrac
 \midrule
 Cross-ratio blindness \& converse gauge classification & Complete over \texttt{OrdField F} (Thms.~\ref{thm:blind}--\ref{thm:gauge-classify}; 4 decls) & Exact $4\times 4$ rational reconstruction test (Suite~1) \\
 Birkhoff--Bushell contraction \& sharpness & Complete multiplicative \& $\tau$-form + SOS identity + $\varepsilon$-ray sharpness (Thms.~\ref{thm:birkhoff-alg}--\ref{thm:sharpness}; 7 decls) & Real $\log$ bridge $d_H(Ax,Ay)\le \kappa d_H(x,y)$ via $\artanh(\kappa\tanh z)\le \kappa z$ (Prop.~\ref{prop:log-bridge}) \\
-Tensor diameter, degeneration \& strong-coupling saturation & Complete for all $L \ge 1$ over \texttt{OrdField F} (Thms.~\ref{thm:tensor}--\ref{thm:saturation}; 11 decls) & Real symmetric Rayleigh-eigenvalue link $\lambda_{\mathrm{odd}}\le \lambda_2$ on $V_{\mathrm{odd}}$; Sturm check $L\le 4$ (Suite~2) \\
+Tensor diameter, degeneration \& strong-coupling saturation & Complete for all $L \ge 1$ over \texttt{OrdField F} (Thms.~\ref{thm:tensor}--\ref{thm:saturation}; 14 decls) & Real symmetric Rayleigh-eigenvalue link $\lambda_{\mathrm{odd}}\le \lambda_2$ on $V_{\mathrm{odd}}$; Sturm check $L\le 4$ (Suite~2) \\
 Multi-step blocking wall & Complete $k_{a,b}^m$ formula \& algebraic bound $\kappa(K_L^m)\ge \frac{Lr^m}{1+Lr^m}$ (Thms.~\ref{thm:mstep}--\ref{thm:wall}; 3 decls) & Logarithmic inversion $m=\Omega(\log L/\log(1/r))$; exact $L\le 64$ table (Suite~3) \\
 Step-2 awakening \& general-$L$ ferro worsening & Complete antipodal expectation, $L=2$ exact formula, and all-$L\ge 2$ open-chain worsening (Thms.~\ref{thm:step2-id}--\ref{thm:step2-ferro}; 5 decls) & Full $2^L\times 2^L$ exact cross-ratio maximization for open \& periodic $L\le 4$ (Suite~4) \\
-Complete $L=2$ spectrum \& Collatz--Wielandt & Complete 4-eigenvalue basis, ordering, simplicity, sharp bounds, real \& complex finite-index CW (Thms.~\ref{thm:cw}--\ref{thm:L2-complete}; 8 decls) & All-rational witness ($a=5,b=3,\lambda_+=132$) \& Sturm-isolated $L\in\{2,3,4\}$ benchmarks (Suites~5--6) \\
+Complete $L=2$ spectrum \& Collatz--Wielandt & Complete 4-eigenvalue basis, ordering, simplicity, sharp bounds, sub-invariant/real/complex CW (Thms.~\ref{thm:cw}--\ref{thm:L2-complete}; 8 decls) + \texttt{ordField\_QRat} (1 decl; total 42) & All-rational witness ($a=5,b=3,\lambda_+=132$) \& Sturm-isolated $L\in\{2,3,4\}$ benchmarks (Suites~5--6) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \section{Projective Cross-Ratios and Exact Gauge Classification}
 
-\begin{definition}[Projective Cross-Ratio for Strictly Positive Kernels]
-Let $F$ be a linearly ordered field, $X$ a set, and $A : X \times X \to F_{>0}$ a \emph{strictly positive} kernel ($A(x,y) > 0$ for all $x,y \in X$). The \emph{projective cross-ratio} at a quadruple $(\sigma,\sigma';\tau,\tau') \in X^4$ is
+\begin{definition}[Projective Cross-Ratio and Projective Diameter]
+Let $F$ be a linearly ordered field, $X$ a set, and $A : X \times X \to F \setminus \{0\}$ a \emph{nowhere-zero} kernel. The \emph{projective cross-ratio} at a quadruple $(\sigma,\sigma';\tau,\tau') \in X^4$ is
 \begin{equation}
-  R_A(\sigma,\sigma';\tau,\tau') := \frac{A(\sigma,\tau)\,A(\sigma',\tau')}{A(\sigma,\tau')\,A(\sigma',\tau)} > 0.
+  R_A(\sigma,\sigma';\tau,\tau') := \frac{A(\sigma,\tau)\,A(\sigma',\tau')}{A(\sigma,\tau')\,A(\sigma',\tau)} \neq 0.
 \end{equation}
-When $X$ is finite and nonempty, the \emph{multiplicative projective diameter} of $A$ is $\Phi(A) := \max_{\sigma,\sigma',\tau,\tau'} R_A(\sigma,\sigma';\tau,\tau') \ge 1$ (since $R_A(\sigma,\sigma;\tau,\tau)=1$), and over $\R$ the \emph{Hilbert projective diameter} is $\Delta(A) := \log \Phi(A) \ge 0$.
+When $A : X \times X \to F_{>0}$ is strictly positive on a finite nonempty set $X$, we have $R_A > 0$, the \emph{multiplicative projective diameter} is
+\[
+  \Phi(A) := \max_{\sigma,\sigma',\tau,\tau' \in X} R_A(\sigma,\sigma';\tau,\tau') \ge 1
+\]
+(since $R_A(\sigma,\sigma;\tau,\tau)=1$), and over $\R$ the \emph{Hilbert projective diameter} is $\Delta(A) := \log \Phi(A) \ge 0$.
 \end{definition}
 
 Positivity of $A$ guarantees $A(\sigma,\tau')A(\sigma',\tau) > 0$, removing any reliance on total-division $0/0$ conventions.
@@ -346,7 +350,7 @@ $(a^L + b^L) - (a^k b^{L-k} + a^{L-k} b^k) = (a^k - b^k)(a^{L-k} - b^{L-k}) \ge 
 
 \begin{theorem}[Strong-Coupling Saturation Principle]
 \label{thm:saturation}
-Let $L \ge 1$, $a > b > 0$, $\varepsilon > 0$, and let $w : \Omega_L \to F_{>0}$ satisfy $w(\mathbf{+}) = w(\mathbf{-}) = 1$ and $w(\tau) \le \varepsilon$ for all $\tau \in \Omega_L \setminus \{\mathbf{+},\mathbf{-}\}$ (with $s(\sigma)^2 = w(\sigma)$, $s(\mathbf{+})=s(\mathbf{-})=1$). Then:
+Let $L \ge 1$, $a > b > 0$, $\varepsilon > 0$, and let $w : \Omega_L \to F_{>0}$ satisfy $w(\mathbf{+}) = w(\mathbf{-}) = 1$ and $w(\tau) \le \varepsilon$ for all $\tau \in \Omega_L \setminus \{\mathbf{+},\mathbf{-}\}$, with positive square root $s : \Omega_L \to F_{>0}$ satisfying $s(\sigma)^2 = w(\sigma)$ and $s(\mathbf{+})=s(\mathbf{-})=1$. Then:
 \begin{enumerate}[leftmargin=*,nosep]
   \item \textbf{Exact Odd-Sector Rayleigh Lower Bound:} The $\Z_2$-odd vector $u_- := e_{\mathbf{+}} - e_{\mathbf{-}}$ satisfies
   \begin{equation}
@@ -356,12 +360,12 @@ Let $L \ge 1$, $a > b > 0$, $\varepsilon > 0$, and let $w : \Omega_L \to F_{>0}$
   \begin{equation}
     \sum_{\tau \in \Omega_L} K_L(\sigma,\tau)\,w(\tau) \le a^L + b^L + \varepsilon\,(a+b)^L.
   \end{equation}
-  \item \textbf{Exact Saturation over $\R$:} When $w$ is $\Z_2$-flip invariant ($w(-\sigma)=w(\sigma)$), $S_s$ is real symmetric and commutes with spin-flip, so its leading eigenvector is spin-flip even and orthogonal to $u_- \in V_{\mathrm{odd}}$; hence $\lambda_2(T_w) = \lambda_2(S_s) \ge a^L - b^L$, while Collatz--Wielandt (Theorem~\ref{thm:cw}) on $K_L D_w$ gives $\lambda_1(T_w) \le a^L + b^L + \varepsilon(a+b)^L$. Therefore,
+  \item \textbf{Exact Saturation over $\R$:} When $w$ is $\Z_2$-flip invariant ($w(-\sigma)=w(\sigma)$), taking $s = \sqrt{w} > 0$ ensures $s(-\sigma)=s(\sigma)$, so $S_s$ is real symmetric, strictly positive definite (since $k_{a,b}$ has positive eigenvalues $a+b > a-b > 0$, hence $K_L = k_{a,b}^{\otimes L} \succ 0$ and $S_s = D_s K_L D_s \succ 0$), and commutes with spin-flip. Thus all eigenvalues of $T_w \sim S_s$ are strictly positive ($\rho(T_w) = \lambda_2/\lambda_1$), and the unique leading eigenvector lies in $V_{\mathrm{even}} \perp u_- \in V_{\mathrm{odd}}$, giving $\lambda_2(T_w) = \lambda_2(S_s) \ge a^L - b^L$. Meanwhile, applying the sub-invariant Collatz--Wielandt bound (Theorem~\ref{thm:cw}(1)) to $K_L D_w \mathbf{1} \le \bigl(a^L+b^L+\varepsilon(a+b)^L\bigr)\mathbf{1}$ gives $\lambda_1(T_w) \le a^L + b^L + \varepsilon(a+b)^L$, while the classical Birkhoff--Hopf spectral-radius inequality~\cite{birkhoff1957,bushell1973,seneta1981} gives $\rho(T_w) \le \kappa(T_w) = \kappa(K_L)$. Therefore,
   \begin{equation}
     \frac{a^L - b^L}{a^L + b^L + \varepsilon(a+b)^L} \le \rho(T_w) \le \frac{a^L - b^L}{a^L + b^L} = \kappa(K_L).
     \label{eq:sat-enclosure}
   \end{equation}
-  For any tolerance $\delta > 0$, choosing $\varepsilon = \frac{\delta(a^L+b^L)}{2(a+b)^L} > 0$ forces the lower bound strictly above $\kappa(K_L) - \delta$. In particular, for the physical open-chain and periodic-ring Ising couplings~\eqref{eq:open-weight}--\eqref{eq:per-weight} (rescaled by $e^{\gamma|E|}$, giving $\varepsilon = e^{-2\gamma}$ for open chains and $\varepsilon = e^{-4\gamma}$ for periodic rings $L \ge 2$),
+  For any tolerance $\delta > 0$, choosing $\varepsilon = \frac{\delta(a^L+b^L)}{2(a+b)^L} > 0$ forces the lower bound strictly above $\kappa(K_L) - \delta$. Consequently, $\sup_{w > 0} \rho(D_w K_L) = \tanh(\beta L) = \kappa(K_L)$ for every $L \ge 1$; moreover, for every $L \ge 2$ and the physical open-chain and periodic-ring Ising couplings~\eqref{eq:open-weight}--\eqref{eq:per-weight} (rescaled by $e^{\gamma|E|}$, giving $\varepsilon = e^{-2\gamma}$ for open chains and $\varepsilon = e^{-4\gamma}$ for periodic rings),
   \begin{equation}
     \sup_{w > 0} \rho(D_w K_L) = \lim_{\gamma \to +\infty} \rho(T_{L,\beta,\gamma}^{\mathrm{open}}) = \lim_{\gamma \to +\infty} \rho(T_{L,\beta,\gamma}^{\mathrm{per}}) = \tanh(\beta L) = \kappa(K_L).
   \end{equation}
@@ -504,12 +508,12 @@ Although~\eqref{eq:step2-L2} shows that $R_{T^2}(\mathbf{+},\mathbf{-};\mathbf{+
 
 We first record the finite-index spectral-radius domination theorem with the \emph{explicit finiteness hypothesis} (\texttt{Fin n}, $n \ge 1$) that Version~1 omitted in prose; on infinite index sets such as unilateral shifts on $\N$, the supremum $\sup_i |w_i|/v_i$ need not be attained and the bound can fail.
 
-\begin{theorem}[Finite-Index Real and Complex Collatz--Wielandt Domination]
+\begin{theorem}[Finite-Index Sub-Invariant, Real, and Complex Collatz--Wielandt Domination]
 \label{thm:cw}
-Let $n \ge 1$ be finite, let $A \in F_{\ge 0}^{n \times n}$ be entrywise nonnegative, and let $v \in F_{>0}^n$ be strictly positive with $Av = \lambda v$.
+Let $n \ge 1$ be finite, let $A \in F_{\ge 0}^{n \times n}$ be entrywise nonnegative, and let $v \in F_{>0}^n$ be strictly positive.
 \begin{enumerate}[leftmargin=*,nosep]
-  \item \textbf{Real case:} If $w \in F^n \setminus \{0\}$ satisfies $Aw = \mu w$, then $|\mu| \le \lambda$.
-  \item \textbf{Complex case (square-root-free):} Let $w \in (F \times F)^n$ and $\eta \in F \times F$ represent complex vectors/scalars with $Aw = \eta w$ (componentwise in real and imaginary parts), and suppose there exist modulus witnesses $m_i \ge 0$ with $m_i^2 = |w_i|^2 := (\mathrm{Re}\,w_i)^2 + (\mathrm{Im}\,w_i)^2$ (guaranteed over $\R$ via $m_i = |w_i|$) and some $m_k > 0$. Then $|\eta|^2 \le \lambda^2$.
+  \item \textbf{Sub-invariant real case:} If $(Av)_i \le \lambda v_i$ for all $i \in \mathrm{Fin}\,n$ and $w \in F^n \setminus \{0\}$ satisfies $Aw = \mu w$, then $|\mu| \le \lambda$ (and in particular whenever $Av = \lambda v$).
+  \item \textbf{Complex case (square-root-free):} If $Av = \lambda v$, $w \in (F \times F)^n$ and $\eta \in F \times F$ represent complex vectors/scalars with $Aw = \eta w$ (componentwise in real and imaginary parts), and there exist modulus witnesses $m_i \ge 0$ with $m_i^2 = |w_i|^2 := (\mathrm{Re}\,w_i)^2 + (\mathrm{Im}\,w_i)^2$ (guaranteed over $\R$ via $m_i = |w_i|$) and some $m_k > 0$, then $|\eta|^2 \le \lambda^2$.
 \end{enumerate}
 \end{theorem}
 
@@ -518,7 +522,7 @@ Because $\mathrm{Fin}\,n$ ($n \ge 1$) is finite and nonempty, the ratio $m_i / v
 \[
   |\eta|^2 m_{i_0}^2 = |\eta w_{i_0}|^2 = \Bigl|\sum_{j=0}^{n-1} A_{i_0 j} w_j\Bigr|^2 \le \Bigl(\sum_{j=0}^{n-1} A_{i_0 j} m_j\Bigr)^2.
 \]
-Using $A_{i_0 j} \ge 0$ and $m_j \le t v_j$ gives $0 \le \sum_j A_{i_0 j} m_j \le t \sum_j A_{i_0 j} v_j = t \lambda v_{i_0} = \lambda m_{i_0}$. Squaring and canceling $m_{i_0}^2 > 0$ yields $|\eta|^2 \le \lambda^2$. The real case is identical with $m_i = |w_i|$ without squaring.
+Using $A_{i_0 j} \ge 0$ and $m_j \le t v_j$ gives $0 \le \sum_j A_{i_0 j} m_j \le t \sum_j A_{i_0 j} v_j = t \lambda v_{i_0} = \lambda m_{i_0}$. Squaring and canceling $m_{i_0}^2 > 0$ yields $|\eta|^2 \le \lambda^2$. The sub-invariant real case is identical with $m_i = |w_i|$ without squaring, replacing the equality $\sum_j A_{i_0 j} v_j = \lambda v_{i_0}$ by $\sum_j A_{i_0 j} v_j \le \lambda v_{i_0}$ (since $t > 0$).
 \end{proof}
 
 \subsection{Complete Four-Eigenvalue Resolution at \texorpdfstring{$L=2$}{L=2}}
@@ -611,8 +615,8 @@ $L$ & $\Phi(K_L)$ & $\kappa_1 = \kappa(K_L)$ & Sat.\ LB~\eqref{eq:sat-enclosure}
 3 & $4096$ & $0.969231$ & $0.967370$ & $0.969061$ & $0.031250$ & -- & -- & -- \\
 4 & $65536$ & $0.992218$ & $0.989811$ & $0.992113$ & $0.007812$ & $0.906502$ & $0.478727$ & 4 \\
 8 & -- & $0.999969$ & -- & -- & $0.000031$ & $0.995201$ & $0.778938$ & 6 \\
-16 & -- & $1.000000$ & -- & -- & $4.7\times 10^{-10}$ & $0.999988$ & $0.969585$ & 7 \\
-32 & -- & $1.000000$ & -- & -- & $1.1\times 10^{-19}$ & $1.000000$ & $0.999523$ & 8 \\
+17 & -- & $1.000000$ & -- & -- & $4.7\times 10^{-10}$ & $0.999988$ & $0.969585$ & 7 \\
+33 & -- & $1.000000$ & -- & -- & $1.1\times 10^{-19}$ & $1.000000$ & $0.999523$ & 8 \\
 64 & -- & $1.000000$ & -- & -- & $5.9\times 10^{-39}$ & $1.000000$ & $1.000000$ & 10 \\
 \bottomrule
 \end{tabular}
@@ -673,7 +677,7 @@ Table~\ref{tab:L234} confirms two complementary phenomena across $L \in \{2,3,4\
 
 \section{Reproducibility and Verification Summary}
 
-All Lean~4.36.0 source files, exact Python/SymPy scripts, unit tests, data tables, and figure scripts are publicly archived under the MIT license at \url{https://github.com/lluiseriksson/birkhoff-coupling-obstruction-v2} (release tag \texttt{v1.0.0}, with continuous integration verifying both Lean and Python checks on every commit and release tag). Local verification commands:
+All Lean~4.36.0 source files, exact Python/SymPy scripts, unit tests, data tables, and figure scripts are publicly archived under the MIT license at \url{https://github.com/lluiseriksson/birkhoff-coupling-obstruction-v2} (release tag \texttt{v1.0.1}, with continuous integration verifying both Lean and Python checks on every commit and release tag). Local verification commands:
 \begin{verbatim}
 lake build
 lake env lean -DwarningAsError=true lean/AuditAxioms.lean
@@ -683,18 +687,18 @@ pytest -W error -v
 \end{verbatim}
 Summary of machine-checked certification:
 \begin{itemize}[leftmargin=*,nosep]
-  \item \textbf{Lean 4.36.0 standalone zero-Mathlib build:} \texttt{BirkhoffCore.lean} (16 audited declarations) and \texttt{CoupledSliceObstruction.lean} (25 audited declarations), totaling \textbf{41 audited headline declarations}, compiled with \texttt{-DwarningAsError=true}, \textbf{0~\texttt{sorry}}, \textbf{0~warnings}, \textbf{0~\texttt{native\_decide}}, and \texttt{AuditAxioms.lean} confirming every declaration depends strictly on \texttt{[propext, Classical.choice, Quot.sound]}.
+  \item \textbf{Lean 4.36.0 standalone zero-Mathlib build:} \texttt{BirkhoffCore.lean} (17 audited declarations) and \texttt{CoupledSliceObstruction.lean} (25 audited declarations), totaling \textbf{42 audited headline declarations}, compiled with \texttt{-DwarningAsError=true}, \textbf{0~\texttt{sorry}}, \textbf{0~warnings}, \textbf{0~\texttt{native\_decide}}, and \texttt{AuditAxioms.lean} confirming every declaration depends strictly on \texttt{[propext, Classical.choice, Quot.sound]}.
   \item \textbf{Zero-float exact verification:} \texttt{ast\_zero\_float\_audit.py} passes with 0~violations across \texttt{src/exact\_verify.py} and \texttt{tests/test\_exact\_verify.py}; all 6 exact suites and 8/8 \texttt{pytest -W error} tests pass.
 \end{itemize}
 
 \appendix
-\section{Complete Index of 41 Machine-Checked Lean 4.36.0 Declarations}
+\section{Complete Index of 42 Machine-Checked Lean 4.36.0 Declarations}
 
-Table~\ref{tab:lean-index} maps all 41 declarations audited in \texttt{lean/AuditAxioms.lean} to their module and mathematical role in this manuscript.
+Table~\ref{tab:lean-index} maps all 42 declarations audited in \texttt{lean/AuditAxioms.lean} to their module and mathematical role in this manuscript.
 
 \begin{table}[htbp]
 \centering
-\caption{Complete 1-to-1 inventory of all 41 audited Lean 4.36.0 declarations (\texttt{BirkhoffObstruction} namespace).}
+\caption{Complete 1-to-1 inventory of all 42 audited Lean 4.36.0 declarations (\texttt{BirkhoffObstruction} namespace).}
 \label{tab:lean-index}
 \scriptsize
 \setlength{\tabcolsep}{3pt}\scriptsize\begin{tabular}{@{}rllp{5.1cm}@{}}
@@ -714,35 +718,36 @@ Table~\ref{tab:lean-index} maps all 41 declarations audited in \texttt{lean/Audi
 11 & \texttt{BirkhoffCore} & \texttt{birkhoff\_image\_sharpness\_lower} & Strict lower bound approaching $R_A$ (Thm.~\ref{thm:sharpness}) \\
 12 & \texttt{BirkhoffCore} & \texttt{tensor\_crossRatio\_mul} & $R_{\bigotimes A_j} = \prod_j R_{A_j}$ (Thm.~\ref{thm:tensor}) \\
 13 & \texttt{BirkhoffCore} & \texttt{tensor\_diameter\_exact} & Product upper bound \& attainment (Thm.~\ref{thm:tensor}) \\
-14 & \texttt{BirkhoffCore} & \texttt{collatz\_wielandt\_real} & Finite-index real $|\mu|\le \lambda$ (Thm.~\ref{thm:cw}) \\
-15 & \texttt{BirkhoffCore} & \texttt{collatz\_wielandt\_complex} & Finite-index complex $|\eta|^2\le \lambda^2$ (Thm.~\ref{thm:cw}) \\
-16 & \texttt{BirkhoffCore} & \texttt{ordField\_QRat} & Constructive \texttt{OrdField} witness on $\Q_{\mathrm{rat}}$ (Sec.~1.3) \\
+14 & \texttt{BirkhoffCore} & \texttt{collatz\_wielandt\_subinvariant\_real} & Sub-invariant $Av\le\lambda v \Rightarrow |\mu|\le\lambda$ (Thm.~\ref{thm:cw}) \\
+15 & \texttt{BirkhoffCore} & \texttt{collatz\_wielandt\_real} & Finite-index real $|\mu|\le \lambda$ (Thm.~\ref{thm:cw}) \\
+16 & \texttt{BirkhoffCore} & \texttt{collatz\_wielandt\_complex} & Finite-index complex $|\eta|^2\le \lambda^2$ (Thm.~\ref{thm:cw}) \\
+17 & \texttt{BirkhoffCore} & \texttt{ordField\_QRat} & Constructive \texttt{OrdField} witness on $\Q_{\mathrm{rat}}$ (Sec.~1.3) \\
 \midrule
-17 & \texttt{CoupledSlice} & \texttt{bondKernel\_crossRatio\_le} & $R_{k_{a,b}} \le (a/b)^2$ for $a>b>0$ (Cor.~\ref{cor:single-step}) \\
-18 & \texttt{CoupledSlice} & \texttt{bondKernel\_crossRatio\_antipodal} & $R_{k_{a,b}}(+,-;+,-) = (a/b)^2$ (Cor.~\ref{cor:single-step}) \\
-19 & \texttt{CoupledSlice} & \texttt{coupled\_and\_sym\_blind\_exact} & Exact diameter $((a/b)^L)^2$ for $T_w, S_s$ (Cor.~\ref{cor:single-step}) \\
-20 & \texttt{CoupledSlice} & \texttt{birkhoff\_contraction\_factor\_eq} & $((a/b)^L-1)/((a/b)^L+1) = (a^L-b^L)/(a^L+b^L)$ (Cor.~\ref{cor:single-step}) \\
-21 & \texttt{CoupledSlice} & \texttt{volume\_degeneration\_exp} & $1 - \kappa = 2b^L/(a^L+b^L) \le 2(b/a)^L$ (Cor.~\ref{cor:single-step}) \\
-22 & \texttt{CoupledSlice} & \texttt{birkhoff\_strictly\_worse\_than\_decoupled} & $(a-b)/(a+b) < (a^L-b^L)/(a^L+b^L)$ for $L\ge 2$ (Cor.~\ref{cor:single-step}) \\
-23 & \texttt{CoupledSlice} & \texttt{decoupled\_row\_sum} & $\sum_\tau K_L(\sigma,\tau) = (a+b)^L$ (Thm.~\ref{thm:saturation}) \\
-24 & \texttt{CoupledSlice} & \texttt{hyperbolic\_convexity\_bound} & $a^k b^{L-k}+a^{L-k}b^k \le a^L+b^L$ (Lem.~\ref{lem:hyp-conv}) \\
-25 & \texttt{CoupledSlice} & \texttt{decoupled\_antipodal\_sum\_le} & $K_L(\sigma,+)+K_L(\sigma,-)\le a^L+b^L$ (Lem.~\ref{lem:hyp-conv}) \\
-26 & \texttt{CoupledSlice} & \texttt{strong\_coupling\_odd\_rayleigh} & $\langle u_-, S_s u_-\rangle/\langle u_-, u_-\rangle = a^L-b^L$ (Thm.~\ref{thm:saturation}) \\
-27 & \texttt{CoupledSlice} & \texttt{strong\_coupling\_row\_sum\_upper} & $\sum_\tau K_L(\sigma,\tau)w(\tau)\le a^L+b^L+\varepsilon(a+b)^L$ (Thm.~\ref{thm:saturation}) \\
-28 & \texttt{CoupledSlice} & \texttt{strong\_coupling\_saturation\_sharp} & Explicit $\varepsilon(\delta)>0$ approaching $\kappa(K_L)$ (Thm.~\ref{thm:saturation}) \\
-29 & \texttt{CoupledSlice} & \texttt{bondKernelPow\_eq} & $k_{a,b}^m = k_{a_m, b_m}$ closed form (Thm.~\ref{thm:mstep}) \\
-30 & \texttt{CoupledSlice} & \texttt{bondPow\_pos\_and\_ratio} & $0<b_m<a_m$ and $a_m/b_m=(1+r^m)/(1-r^m)$ (Thm.~\ref{thm:mstep}) \\
-31 & \texttt{CoupledSlice} & \texttt{multistep\_blocking\_wall} & $R_{L,m}\ge 1+2Lr^m$, $\kappa_{L,m}\ge \frac{Lr^m}{1+Lr^m}$, blocking bound (Thm.~\ref{thm:wall}) \\
-32 & \texttt{CoupledSlice} & \texttt{decoupled\_antipodal\_product\_const} & $K_L(+,\rho)K_L(\rho,-) = (ab)^L$ (Thm.~\ref{thm:step2-id}) \\
-33 & \texttt{CoupledSlice} & \texttt{step2\_antipodal\_expectation\_identity} & $R_{T_w^2}(+,-;+,-) = (\sum w K(+,\cdot)^2/((ab)^L Z_w))^2$ (Thm.~\ref{thm:step2-id}) \\
-34 & \texttt{CoupledSlice} & \texttt{openChain\_partition\_fn} & $\sum_\sigma w_\gamma^{\mathrm{open}}(\sigma) = 2(2c)^{L-1}$ (Thm.~\ref{thm:step2-ferro}) \\
-35 & \texttt{CoupledSlice} & \texttt{step2\_open\_chain\_ferro\_worsening} & $R_{T_{\mathrm{open}}^2}(+,-;+,-) > \Phi(K_L^2)$ for all $L\ge 2, s>0$ (Thm.~\ref{thm:step2-ferro}) \\
-36 & \texttt{CoupledSlice} & \texttt{step2\_L2\_exact\_formula} & Exact $L=2$ step-2 formula~\eqref{eq:step2-L2} (Thm.~\ref{thm:step2-ferro}) \\
-37 & \texttt{CoupledSlice} & \texttt{L2\_even\_sector\_action} & $2\times 2$ even-sector matrix action (Thm.~\ref{thm:L2-complete}) \\
-38 & \texttt{CoupledSlice} & \texttt{L2\_odd\_sector\_eigenpairs} & Exact odd eigenpairs $(u_\pm, \mu_\pm)$ (Thm.~\ref{thm:L2-complete}) \\
-39 & \texttt{CoupledSlice} & \texttt{L2\_perron\_and\_even\_eigenpairs} & $T_2 v_\pm = \lambda_\pm v_\pm$, $v_+>0$, $\lambda_+\lambda_- = C^2$ (Thm.~\ref{thm:L2-complete}) \\
-40 & \texttt{CoupledSlice} & \texttt{L2\_complete\_eigenvalue\_ordering\_and\_gap} & $0<\lambda_-<\mu_-<\mu_+<\lambda_+$ \& $\frac{a-b}{a+b}<\frac{\mu_+}{\lambda_+}<\frac{a^2-b^2}{a^2+b^2}$ (Thm.~\ref{thm:L2-complete}) \\
-41 & \texttt{CoupledSlice} & \texttt{L2\_basis\_completeness\_and\_simplicity} & 4D expansion, exhaustion, geom.\ \& alg.\ simplicity (Thm.~\ref{thm:L2-complete}) \\
+18 & \texttt{CoupledSlice} & \texttt{bondKernel\_crossRatio\_le} & $R_{k_{a,b}} \le (a/b)^2$ for $a>b>0$ (Cor.~\ref{cor:single-step}) \\
+19 & \texttt{CoupledSlice} & \texttt{bondKernel\_crossRatio\_antipodal} & $R_{k_{a,b}}(+,-;+,-) = (a/b)^2$ (Cor.~\ref{cor:single-step}) \\
+20 & \texttt{CoupledSlice} & \texttt{coupled\_and\_sym\_blind\_exact} & Exact diameter $((a/b)^L)^2$ for $T_w, S_s$ (Cor.~\ref{cor:single-step}) \\
+21 & \texttt{CoupledSlice} & \texttt{birkhoff\_contraction\_factor\_eq} & $((a/b)^L-1)/((a/b)^L+1) = (a^L-b^L)/(a^L+b^L)$ (Cor.~\ref{cor:single-step}) \\
+22 & \texttt{CoupledSlice} & \texttt{volume\_degeneration\_exp} & $1 - \kappa = 2b^L/(a^L+b^L) \le 2(b/a)^L$ (Cor.~\ref{cor:single-step}) \\
+23 & \texttt{CoupledSlice} & \texttt{birkhoff\_strictly\_worse\_than\_decoupled} & $(a-b)/(a+b) < (a^L-b^L)/(a^L+b^L)$ for $L\ge 2$ (Cor.~\ref{cor:single-step}) \\
+24 & \texttt{CoupledSlice} & \texttt{decoupled\_row\_sum} & $\sum_\tau K_L(\sigma,\tau) = (a+b)^L$ (Thm.~\ref{thm:saturation}) \\
+25 & \texttt{CoupledSlice} & \texttt{hyperbolic\_convexity\_bound} & $a^k b^{L-k}+a^{L-k}b^k \le a^L+b^L$ (Lem.~\ref{lem:hyp-conv}) \\
+26 & \texttt{CoupledSlice} & \texttt{decoupled\_antipodal\_sum\_le} & $K_L(\sigma,+)+K_L(\sigma,-)\le a^L+b^L$ (Lem.~\ref{lem:hyp-conv}) \\
+27 & \texttt{CoupledSlice} & \texttt{strong\_coupling\_odd\_rayleigh} & $\langle u_-, S_s u_-\rangle/\langle u_-, u_-\rangle = a^L-b^L$ (Thm.~\ref{thm:saturation}) \\
+28 & \texttt{CoupledSlice} & \texttt{strong\_coupling\_row\_sum\_upper} & $\sum_\tau K_L(\sigma,\tau)w(\tau)\le a^L+b^L+\varepsilon(a+b)^L$ (Thm.~\ref{thm:saturation}) \\
+29 & \texttt{CoupledSlice} & \texttt{strong\_coupling\_saturation\_sharp} & Explicit $\varepsilon(\delta)>0$ approaching $\kappa(K_L)$ (Thm.~\ref{thm:saturation}) \\
+30 & \texttt{CoupledSlice} & \texttt{bondKernelPow\_eq} & $k_{a,b}^m = k_{a_m, b_m}$ closed form (Thm.~\ref{thm:mstep}) \\
+31 & \texttt{CoupledSlice} & \texttt{bondPow\_pos\_and\_ratio} & $0<b_m<a_m$ and $a_m/b_m=(1+r^m)/(1-r^m)$ (Thm.~\ref{thm:mstep}) \\
+32 & \texttt{CoupledSlice} & \texttt{multistep\_blocking\_wall} & $R_{L,m}\ge 1+2Lr^m$, $\kappa_{L,m}\ge \frac{Lr^m}{1+Lr^m}$, blocking bound (Thm.~\ref{thm:wall}) \\
+33 & \texttt{CoupledSlice} & \texttt{decoupled\_antipodal\_product\_const} & $K_L(+,\rho)K_L(\rho,-) = (ab)^L$ (Thm.~\ref{thm:step2-id}) \\
+34 & \texttt{CoupledSlice} & \texttt{step2\_antipodal\_expectation\_identity} & $R_{T_w^2}(+,-;+,-) = (\sum w K(+,\cdot)^2/((ab)^L Z_w))^2$ (Thm.~\ref{thm:step2-id}) \\
+35 & \texttt{CoupledSlice} & \texttt{openChain\_partition\_fn} & $\sum_\sigma w_\gamma^{\mathrm{open}}(\sigma) = 2(2c)^{L-1}$ (Thm.~\ref{thm:step2-ferro}) \\
+36 & \texttt{CoupledSlice} & \texttt{step2\_open\_chain\_ferro\_worsening} & $R_{T_{\mathrm{open}}^2}(+,-;+,-) > \Phi(K_L^2)$ for all $L\ge 2, s>0$ (Thm.~\ref{thm:step2-ferro}) \\
+37 & \texttt{CoupledSlice} & \texttt{step2\_L2\_exact\_formula} & Exact $L=2$ step-2 formula~\eqref{eq:step2-L2} (Thm.~\ref{thm:step2-ferro}) \\
+38 & \texttt{CoupledSlice} & \texttt{L2\_even\_sector\_action} & $2\times 2$ even-sector matrix action (Thm.~\ref{thm:L2-complete}) \\
+39 & \texttt{CoupledSlice} & \texttt{L2\_odd\_sector\_eigenpairs} & Exact odd eigenpairs $(u_\pm, \mu_\pm)$ (Thm.~\ref{thm:L2-complete}) \\
+40 & \texttt{CoupledSlice} & \texttt{L2\_perron\_and\_even\_eigenpairs} & $T_2 v_\pm = \lambda_\pm v_\pm$, $v_+>0$, $\lambda_+\lambda_- = C^2$ (Thm.~\ref{thm:L2-complete}) \\
+41 & \texttt{CoupledSlice} & \texttt{L2\_complete\_eigenvalue\_ordering\_and\_gap} & $0<\lambda_-<\mu_-<\mu_+<\lambda_+$ \& $\frac{a-b}{a+b}<\frac{\mu_+}{\lambda_+}<\frac{a^2-b^2}{a^2+b^2}$ (Thm.~\ref{thm:L2-complete}) \\
+42 & \texttt{CoupledSlice} & \texttt{L2\_basis\_completeness\_and\_simplicity} & 4D expansion, exhaustion, geom.\ \& alg.\ simplicity (Thm.~\ref{thm:L2-complete}) \\
 \bottomrule
 \end{tabular}
 \end{table}
